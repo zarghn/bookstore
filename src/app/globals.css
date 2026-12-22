@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --nav-h: 68px;
+  --bar-h: 68px;
+  --line: rgba(245, 166, 35, 0.18);
+  --glass: rgba(10, 3, 4, 0.72);
+}
+
+@layer base {
+  html {
+    background: #050102;
+    color: #d9c3a8;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply font-sans text-[15px] leading-[1.5] min-h-dvh overflow-x-hidden;
+    background:
+      radial-gradient(120% 50% at 50% -8%, #2d0c10 0%, rgba(18, 4, 6, 0) 62%),
+      radial-gradient(80% 40% at 100% 60%, rgba(84, 16, 22, 0.28), transparent 70%),
+      #050102;
+    padding-bottom: calc(var(--nav-h) + var(--safe-b) + 36px);
+    transition: filter 0.6s;
+  }
+  body.lamp-off { filter: brightness(0.72) saturate(0.85); }
+  body.lock { overflow: hidden; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 2px solid #ffae2b; outline-offset: 2px; }
+  h1, h2, h3, h4 { font-weight: 600; }
+}
+
+@layer components {
+  .grain {
+    @apply pointer-events-none fixed inset-0 z-[200] opacity-[.035];
+    background-image: radial-gradient(rgba(255, 200, 110, 0.7) 1px, transparent 0);
+    background-size: 3px 3px;
+  }
+  .vignette {
+    @apply pointer-events-none fixed inset-0 z-[199];
+    background: radial-gradient(ellipse at 50% 38%, rgba(255, 175, 45, 0.035) 0%, rgba(12, 4, 3, 0) 45%, rgba(2, 0, 1, 0.55) 100%);
+  }
+  .card {
+    @apply mx-4 mt-3.5 rounded-3xl border border-cream/10 bg-white/[.035] p-4;
+  }
+  .lbl {
+    @apply block font-mono text-[11px] font-semibold uppercase tracking-[.18em] text-amber;
+  }
+  .tag {
+    @apply inline-block self-start rounded-full border border-amber/20 bg-amber/10 px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase leading-none tracking-[.12em] text-amber;
+  }
+  .btn {
+    @apply flex min-h-14 items-center justify-center gap-2 rounded-[18px] px-[18px] text-sm font-extrabold tracking-[.03em] transition duration-150 active:scale-[.97] disabled:opacity-50;
+  }
+  .btn-pri {
+    @apply btn text-[#1a0904];
+    background: linear-gradient(135deg, #ffbd4a, #d9861a);
+    box-shadow: 0 10px 30px rgba(255, 174, 43, 0.22);
+  }
+  .btn-sec {
+    @apply btn border border-amber/40 bg-white/[.03] text-cream-l;
+  }
+  .icon-btn {
+    @apply grid h-12 w-12 shrink-0 place-items-center rounded-full border border-amber/15 bg-[rgba(14,4,5,.72)] text-cream-l transition active:scale-90;
+  }
+  .price {
+    @apply font-mono text-[13px] font-semibold text-cream-l;
+  }
+  .serif-title {
+    @apply font-serif text-cream-l leading-[1.05];
+  }
+  .scroll-x {
+    @apply flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-3.5 pt-1;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .scroll-x::-webkit-scrollbar { display: none; }
+  .sheet-enter { animation: sheetIn 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    .fade-up { animation: fadeUp 0.5s ease-out both; }
+}
+
+@keyframes sheetIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- stacked spines (My Shelf) ---------- */
+.stack-spine {
+  height: 30px;
+  transform: translateX(var(--dx)) rotate(var(--rot));
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- range inputs ---------- */
+input[type="range"] { accent-color: #ffae2b; }
+
+/* ---------- reader themes ---------- */
+.reader[data-theme="night"] { --rbg: #0b0405; --rtx: #e8d8c0; --rac: #ffae2b; }
+.reader[data-theme="amber"] { --rbg: #1a0d06; --rtx: #ffd9a0; --rac: #ffae2b; }
+.reader[data-theme="sepia"] { --rbg: #dec4a9; --rtx: #3a1410; --rac: #8c2a1c; }
+
+/* ---------- hide scrollbars helper ---------- */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+body.no-grain .grain { display: none; }
