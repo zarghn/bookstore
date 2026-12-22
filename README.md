@@ -6,10 +6,7 @@ A front-end bookstore for self-making books, rebuilt with **Next.js**, **TypeScr
 
 📱 Project Preview
 
-<p align="center">
-
-</p><img width="780" height="1688" alt="03-explore" src="https://github.com/user-attachments/assets/cacb2ed1-6c0d-431a-95d6-aae4fe27a5ee" />
-
+<img width="1344" height="756" alt="Gemini_Generated_Image_86f8b59ec04d3b5b" src="https://github.com/user-attachments/assets/2aaf1ef2-83bb-4a81-89c6-51b3f0374e4e" />
 
 ## ✨ Features
 
